@@ -608,7 +608,7 @@ trait Generators
       LocalDate.now,
       IHCReport.Results(
         proteinExpression = NonEmptyList.fromListUnsafe(proteinExpression),
-        msiMmr = msiMmrProteinsExpressions
+        msiMmr            = NonEmptyList.fromListUnsafe(msiMmrProteinsExpressions)
       )
     )
 

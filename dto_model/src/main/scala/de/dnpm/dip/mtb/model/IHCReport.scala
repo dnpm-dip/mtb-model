@@ -202,7 +202,7 @@ object IHCReport
   final case class Results
   (
     proteinExpression: NonEmptyList[ProteinExpression],
-    msiMmr: List[ProteinExpression]
+    msiMmr: NonEmptyList[ProteinExpression]
   )
 
 
