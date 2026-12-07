@@ -182,7 +182,12 @@ object IHCReport
         name = "IHC-Proteins",
         title = Some("IHC-Proteins"),
         version = None,
-        concepts = (baseProteins ++ msiMmrProteins).map(code => (code,code)): _*  // Use code as display value
+        concepts = (baseProteins ++ msiMmrProteins).map {
+          case "AR" => ("AR","Androgenrezeptor")
+          case "ER" => ("ER","Östrogenrezeptor")
+          case "PR" => ("PR","Progesteronrezeptor")
+          case code => (code,code) // By default: Use code as display value
+        }: _*
       )
 
     // Private implicit CodeSystem required for resolution in SingleCodeSystemProvider contructor
